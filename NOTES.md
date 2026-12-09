@@ -402,3 +402,18 @@ The baseline's DP gap moves almost one-for-one with the destination's change in 
 3. **No label-free predictor of Δ EO meets the rule** in any data set, although the label-free measure is positively associated with Δ EO in every data set (rho +0.07 to +0.68). EO change remains the open problem.
 4. **Temporal transfer is 3–5× gentler than cross-state transfer,** replicating Ding et al. This closes the "temporal check not done" gap from the proposal.
 5. **Δ DP is directly measurable on unlabelled data** (it needs no labels), so the practical claim should be "DP change can be audited without labels, and is largely explained by the change in the true income gap"; EO is the case that would need prediction.
+
+### Post-hoc follow-up (Dec 8, descriptive): is delta EO real or noise?
+
+Written after all Phase 6 results were seen; it tests no predictor, so it was not pre-registered. Question: is the unpredictable delta EO mostly measurement noise, or a stable pattern that no measure captures? If a pair's delta is noise, it should not repeat across seeds or across years.
+
+`python -m src.confirm reliability` → `results/confirm/repeatability.csv`. Spearman correlation of each pair's delta between runs:
+
+| Model | Δ DP seed-to-seed | Δ DP 2018 vs 2019 | Δ EO seed-to-seed (range) | Δ EO 2018 vs 2019 |
+|---|---|---|---|---|
+| Baseline | 0.92 | 0.86 | 0.71 (0.53–0.83) | 0.64 |
+| Reweigh | 0.93 | 0.83 | 0.78 (0.74–0.83) | 0.79 |
+| ExpGrad | 0.92 | 0.84 | 0.73 (0.62–0.85) | 0.76 |
+| Threshold | 0.91 | 0.87 | 0.54 (0.38–0.67) | 0.44 |
+
+**Reading:** delta EO is clearly repeatable, including across years, which involve entirely different people. It is therefore mostly a real, stable property of the state pair, not noise. The earlier caution that "delta EO is only 1.4–1.9× its measurement noise, so there may be little to predict" does not hold: most of the variation is real. Together with the state-effects R² of 52–85%, this means delta EO is driven by which states are involved, in a way none of the tested measures capture. Threshold is the least repeatable (0.44–0.54), consistent with its thresholds being fitted on over-confident training scores.

@@ -11,6 +11,8 @@ results/confirm/.
   C4   temporal transfer: 2018 models tested on the same state's 2019 data
   C5   label-free pred_base_rate_shift vs delta_eo, out of sample (C1a, C1b, C2)
   C6   pass-through slope of delta_dp on signed_base_rate_shift (descriptive)
+  R    repeatability of delta across seeds and years (descriptive, post hoc):
+       python -m src.confirm reliability
 
 Usage (from the project root):
   python -m src.confirm run --year 2018 --states main --seed 0
@@ -305,6 +307,31 @@ def summarize():
     print(c4.round(4).to_string())
 
 
+def reliability():
+    """How repeatable is each pair's delta? Spearman between seeds (same pairs,
+    different split/subsample/model seed) and between 2018 and 2019 (different
+    people). Low repeatability would mean delta is mostly noise."""
+    from itertools import combinations
+    runs = {s: pd.read_csv(os.path.join(run_dir(2018, "main", s), "deltas.csv")) for s in range(5)}
+    y19 = pd.read_csv(os.path.join(run_dir(2019, "main", 0), "deltas.csv"))
+    rows = []
+    for gap in ("delta_dp", "delta_eo"):
+        for model in MODEL_NAMES:
+            def col(df):
+                return df[df.model == model].set_index(["source", "target"])[gap]
+            def rho(a, b):
+                j = pd.concat([col(a), col(b)], axis=1).dropna()
+                return spearmanr(j.iloc[:, 0], j.iloc[:, 1]).statistic
+            seed_r = [rho(runs[i], runs[j]) for i, j in combinations(range(5), 2)]
+            rows.append({"gap": gap, "model": model,
+                         "seed_to_seed_mean": np.mean(seed_r),
+                         "seed_to_seed_min": np.min(seed_r), "seed_to_seed_max": np.max(seed_r),
+                         "rho_2018_vs_2019": rho(runs[0], y19)})
+    out = pd.DataFrame(rows)
+    out.to_csv(os.path.join(OUT_DIR, "repeatability.csv"), index=False)
+    print(out.round(2).to_string())
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -314,10 +341,13 @@ if __name__ == "__main__":
     r.add_argument("--seed", type=int, default=0)
     sub.add_parser("temporal")
     sub.add_parser("summarize")
+    sub.add_parser("reliability")
     args = p.parse_args()
     if args.cmd == "run":
         run(args.year, args.states, args.seed)
     elif args.cmd == "temporal":
         temporal()
+    elif args.cmd == "reliability":
+        reliability()
     else:
         summarize()
