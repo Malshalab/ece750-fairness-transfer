@@ -42,6 +42,17 @@ python -m src.analyze              # -> results/correlations.csv
 python -m src.figures              # -> figures/*.png, figures/*.pdf
 ```
 
+# Phase 6: confirmatory checks (pre-registered in NOTES.md; outputs in results/confirm/)
+```bash
+python -m src.confirm run --year 2018 --states main --seed 0     # must reproduce results/deltas.csv
+python -m src.confirm run --year 2019 --states main --seed 0     # C1a (downloads 2019 data)
+python -m src.confirm temporal                                   # C4
+python -m src.confirm run --year 2018 --states next10 --seed 0   # C1b
+for s in 1 2 3 4; do python -m src.confirm run --year 2018 --states main --seed $s; done   # C2
+python -m src.confirm summarize                                  # all tables, C3, C5, C6
+```
+Each run takes about 13 minutes on a 2-core machine (about 1.5 hours in total). 2019 data uses `RELSHIPP`, which `src/data.py` maps back to `RELP` (see NOTES.md).
+
 **Race robustness run:** put `PROTECTED=RAC1P` in front of any command above, for example `PROTECTED=RAC1P python -m src.run_transfer`. Its results go to `results/rac1p/` and never overwrite the main SEX results.
 
 `run_transfer` writes each source state's rows as soon as that state finishes. If it is interrupted, rerunning it skips the states already in `transfer.csv`.

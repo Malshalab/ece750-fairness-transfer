@@ -72,3 +72,11 @@ AI assistant: Claude Code (model: Claude Opus 5.5, Anthropic). The student wrote
 - Data and trained models are excluded by `.gitignore` because of their size.
 - Before pushing, it scanned the files for personal information and secrets.
 - It added a "What is in this repository" section to the README.
+
+## Phase 6: Confirmatory checks (Dec 8)
+- At the student's request, the assistant (Claude) proposed four confirmatory checks (C1–C4) and, later, two more (C5–C6). It wrote each check and its success rule into NOTES.md and committed it **before** running it.
+- It revised C3 before running, because a label-free predictor of Δ DP would be circular (the DP gap needs no labels).
+- It wrote `src/confirm.py`, which reuses the existing pipeline with other years, states and seeds and writes only to `results/confirm/`.
+- It found that 2019 ACS data replaced `RELP` with `RELSHIPP`. It checked both PUMS data dictionaries, added the code mapping to `src/data.py`, and recorded the deviation.
+- It made data and model caches year-aware without changing any 2018 file names.
+- It ran all checks, confirmed that seed 0 reproduces the original results exactly, and recorded the outcomes and verdicts in NOTES.md.

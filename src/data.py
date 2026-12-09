@@ -11,6 +11,16 @@ from sklearn.model_selection import train_test_split
 import config
 
 
+# From 2019 the ACS replaced RELP (codes 0-17) with RELSHIPP (codes 20-38).
+# folktables' ACSIncome still expects RELP, so 2019 codes are mapped back using
+# the 2018 and 2019 PUMS data dictionaries. Only loss: 2019 code 34 merges
+# "roomer or boarder" (RELP 11) and "housemate or roommate" (RELP 12); it is
+# mapped to 12. 2018 data is unaffected.
+RELSHIPP_TO_RELP = {20: 0, 21: 1, 23: 1, 22: 13, 24: 13, 25: 2, 26: 3, 27: 4,
+                    28: 5, 29: 6, 30: 7, 31: 8, 32: 9, 33: 10, 34: 12, 35: 14,
+                    36: 15, 37: 16, 38: 17}
+
+
 def load_state(state):
     """Return (X, y, a) for one state.
 
@@ -22,7 +32,10 @@ def load_state(state):
     The processed table is cached in data/processed/<state>.pkl, so the large
     raw CSV only has to be parsed once.
     """
-    path = os.path.join(config.DATA_DIR, "processed", f"{state}.pkl")
+    # 2018 (the main study) keeps its original cache name; other years get
+    # their own file so they never load the wrong year's data.
+    fname = f"{state}.pkl" if config.SURVEY_YEAR == "2018" else f"{state}_{config.SURVEY_YEAR}.pkl"
+    path = os.path.join(config.DATA_DIR, "processed", fname)
     if os.path.exists(path):
         df = pd.read_pickle(path)
     else:
@@ -31,6 +44,9 @@ def load_state(state):
                                survey=config.SURVEY,
                                root_dir=config.DATA_DIR)
         raw = source.get_data(states=[state], download=True)
+        if "RELP" not in raw.columns and "RELSHIPP" in raw.columns:
+            raw = raw.copy()
+            raw["RELP"] = raw["RELSHIPP"].map(RELSHIPP_TO_RELP)
         features, label, _ = ACSIncome.df_to_pandas(raw)
         df = features.copy()
         df["label"] = label.iloc[:, 0].astype(int).to_numpy()

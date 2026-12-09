@@ -367,3 +367,38 @@ These checks were written down and committed **before** any of them was run, so 
 - **Success rule (each data set):** rho with delta_eo ≥ 0.5 and the CI excludes 0, for at least 3 of 4 models.
 
 **C6. How much of the base-rate change reaches the DP gap (descriptive, no success rule).** For each model, an OLS slope of delta_dp on `signed_base_rate_shift` over the 210 pairs (2018 seed 0, and seed-averaged), with the same state-bootstrap 95% CI. A slope of 1 means the model's DP gap changes one-for-one with the destination's change in the true M−F income gap; 0 means it is insulated. This turns the "partly mechanical" caveat into a number and compares the four models.
+
+### Phase 6 results (run Dec 8; full output in `results/confirm/`)
+
+**Reproduction:** seed 0 reproduced the original `deltas.csv` (840 rows) and the seed-dependent shift columns exactly (max difference 0).
+
+| Check | Success rule | Result | Verdict |
+|---|---|---|---|
+| **C1a** signed measure, 2019, 15 states | rho ≥ 0.5, CI excl. 0, ≥3/4 models (Δ DP) | +0.87, +0.79, +0.83, +0.84; all CIs exclude 0 (4/4) | **Met** |
+| **C1b** signed measure, 2018, next 10 states | same | Baseline +0.70 ★, Reweigh +0.52 [−0.01, 0.81], ExpGrad +0.55 [−0.00, 0.84], Threshold +0.61 ★ (2/4) | **Not met** (all four ≥ 0.5, but two CIs touch 0; only 10 states) |
+| **C2** seeds 0–4, seed-averaged | 0/24 primary predictive; signed ≥3/4 | 0/24 primary; signed +0.84 to +0.90 (4/4). Same pattern in **every** seed separately | **Met** |
+| **C3** label-free `pred_base_rate_shift` vs Δ EO (2018 s0) | ≥3/4 | +0.39, +0.54 ★, +0.68 ★, +0.48 (2/4) | **Not met** |
+| **C5** label-free vs Δ EO, replication | ≥3/4 in each data set | 2019: 1/4 (ExpGrad +0.67); next 10: 0/4 (+0.07 to +0.42); seed-mean: 2/4 (Reweigh +0.53, ExpGrad +0.60) | **Not met** |
+| **C4** temporal vs cross-state | median \|Δ\| smaller, DP and EO, ≥3/4 | DP 0.003–0.006 vs 0.016–0.019; EO 0.004–0.006 vs 0.011–0.015 (4/4 for both) | **Met** |
+
+**C2 extra:** mean Δ per model is stable across seeds (SD over seeds ≤ 0.0011 for Δ DP and ≤ 0.0023 for Δ EO). Seed-averaged mean Δ EO: Baseline 0.0105, Reweigh 0.0034, ExpGrad 0.0070, Threshold 0.0125. Threshold still loses the most EO fairness.
+
+**C4 extra:** temporal transfer costs about 0.6 accuracy points (cross-state about 1.6), and the mean temporal Δ is close to zero for both gaps (−0.004 to +0.001).
+
+**C6 (descriptive) pass-through slope of Δ DP on the signed base-rate shift:**
+
+| Model | 2018 seed 0 | Seed-averaged | R² (seed-avg) |
+|---|---|---|---|
+| Baseline | 0.95 [0.67, 1.17] | 0.88 [0.69, 1.04] | 0.82 |
+| Reweigh | 0.71 [0.47, 0.88] | 0.69 [0.53, 0.81] | 0.73 |
+| ExpGrad | 0.77 [0.53, 0.94] | 0.75 [0.58, 0.87] | 0.78 |
+| Threshold | 0.82 [0.60, 0.99] | 0.78 [0.60, 0.90] | 0.79 |
+
+The baseline's DP gap moves almost one-for-one with the destination's change in the true M−F income gap. The interventions pass through less (about 0.7–0.8), Reweigh least, but the intervals overlap with the baseline's, so the difference between models is suggestive, not established.
+
+**What changes in the conclusions:**
+1. **The signed base-rate finding is now confirmed out of sample in time** (2019, 4/4 models, rho nearly identical to 2018) **and robust to seed** (every seed). On 10 smaller states it holds in direction and size but misses the CI rule for 2 models. Report it as post hoc, confirmed on 2019 data, partially confirmed on new states.
+2. **The 0/24 primary result is robust:** it holds in all five seeds.
+3. **No label-free predictor of Δ EO meets the rule** in any data set, although the label-free measure is positively associated with Δ EO in every data set (rho +0.07 to +0.68). EO change remains the open problem.
+4. **Temporal transfer is 3–5× gentler than cross-state transfer,** replicating Ding et al. This closes the "temporal check not done" gap from the proposal.
+5. **Δ DP is directly measurable on unlabelled data** (it needs no labels), so the practical claim should be "DP change can be audited without labels, and is largely explained by the change in the true income gap"; EO is the case that would need prediction.

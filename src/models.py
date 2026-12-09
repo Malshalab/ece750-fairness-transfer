@@ -98,6 +98,8 @@ def model_path(state, name):
     # The protected attribute, N_TRAIN and SEED are in the file name, so
     # changing any of them retrains instead of loading a stale model.
     fname = f"{state}_{name}_{config.PROTECTED}_n{config.N_TRAIN}_s{config.SEED}.joblib"
+    if config.SURVEY_YEAR != "2018":   # other years (Phase 6) get their own models
+        fname = fname.replace(".joblib", f"_y{config.SURVEY_YEAR}.joblib")
     return os.path.join(config.MODEL_DIR, fname)
 
 
