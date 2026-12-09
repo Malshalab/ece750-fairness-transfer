@@ -433,3 +433,29 @@ For model m trained in S, let ŷ be its decisions and p the **source baseline's*
 - **Also reported:** 2018 main (seed 0) and 2018 next 10.
 
 **Success rule (separately for E1 and E2):** rho with delta_eo ≥ 0.5 and the 95% state-bootstrap CI excludes 0, for at least 3 of 4 models, in **both** H1 and H2. Rho with delta_dp is reported for reference only.
+
+### Phase 7 results (run Dec 8, 11:45pm; `results/confirm/eo_estimator_correlations.csv`)
+
+Spearman rho with **delta_eo** (★ = predictive):
+
+| Data | Measure | Baseline | Reweigh | ExpGrad | Threshold | Predictive |
+|---|---|---|---|---|---|---|
+| **H1** 2019 next 10 (fresh) | E1 label-free | +0.56 ★ | +0.84 ★ | +0.51 ★ | +0.26 | 3/4 |
+| | E2 base-rate adjusted | +0.71 ★ | +0.83 ★ | +0.72 ★ | +0.50 (CI excl. 0, rho just under 0.5) | 3/4 |
+| **H2** 2019 main 15 | E1 | +0.62 ★ | +0.62 ★ | +0.69 ★ | +0.59 ★ | 4/4 |
+| | E2 | +0.86 ★ | +0.80 ★ | +0.85 ★ | +0.76 ★ | 4/4 |
+| 2018 main 15 | E1 | +0.61 ★ | +0.66 ★ | +0.79 ★ | +0.65 ★ | 4/4 |
+| | E2 | +0.80 ★ | +0.82 ★ | +0.86 ★ | +0.80 ★ | 4/4 |
+| 2018 next 10 | E1 | +0.49 | +0.47 | +0.57 ★ | +0.35 | 1/4 |
+| | E2 | +0.86 ★ | +0.72 ★ | +0.78 ★ | +0.76 ★ | 4/4 |
+
+**Verdict:** both E1 and E2 **meet the pre-registered rule** (at least 3/4 in both H1 and H2). E2 is the stronger and more consistent one: rho 0.71–0.86 in every data set for Baseline, Reweigh and ExpGrad, and 0.50–0.80 for Threshold.
+
+**Reading:**
+- The EO change can be anticipated **without individual target labels**, by combining the target's unlabelled features with each group's aggregate income rate.
+- The distance measures failed because EO change depends on how a *specific model's* decisions meet the new population, not on how different the populations are overall.
+- Adding the base-rate correction (E2) improves on E1 in almost every cell, so label shift matters for EO as well as covariate shift.
+- Threshold is the hardest to anticipate, consistent with its lower repeatability.
+- E2 is near the repeatability ceiling: the 2018 vs 2019 rho of delta EO itself is 0.44–0.79.
+
+**Caveat:** E1 and E2 are model-based plug-in estimates, not properties of the two populations alone. They need the deployed model, the source baseline and (for E2) published group base rates.

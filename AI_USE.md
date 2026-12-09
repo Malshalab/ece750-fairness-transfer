@@ -80,3 +80,7 @@ AI assistant: Claude Code (model: Claude Opus 5.5, Anthropic). The student wrote
 - It found that 2019 ACS data replaced `RELP` with `RELSHIPP`. It checked both PUMS data dictionaries, added the code mapping to `src/data.py`, and recorded the deviation.
 - It made data and model caches year-aware without changing any 2018 file names.
 - It ran all checks, confirmed that seed 0 reproduces the original results exactly, and recorded the outcomes and verdicts in NOTES.md.
+
+## Phase 7: Repeatability and EO estimators (Dec 8)
+- At the student's request to investigate the unresolved EO result, the assistant measured how repeatable delta is across seeds and years (`python -m src.confirm reliability`), showing that delta EO is a stable property of the state pair rather than noise.
+- At the student's request to resolve it, the assistant proposed two label-free EO estimators from theory and wrote them and their success rule into NOTES.md before computing them. It created a fresh hold-out set (2019, next 10 states), wrote `src/eo_estimate.py`, ran it, and recorded the results: both estimators met the rule.
