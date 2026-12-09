@@ -51,6 +51,13 @@ python -m src.confirm run --year 2018 --states next10 --seed 0   # C1b
 for s in 1 2 3 4; do python -m src.confirm run --year 2018 --states main --seed $s; done   # C2
 python -m src.confirm summarize                                  # all tables, C3, C5, C6
 ```
+Phase 7 (label-free EO estimators, pre-registered in NOTES.md):
+```bash
+python -m src.confirm run --year 2019 --states next10 --seed 0   # fresh hold-out set
+for a in "2019 next10" "2019 main" "2018 main" "2018 next10"; do set -- $a; python -m src.eo_estimate --year $1 --states $2; done
+python -m src.eo_estimate --summary
+python -m src.confirm reliability                                 # repeatability of delta (descriptive)
+```
 Each run takes about 13 minutes on a 2-core machine (about 1.5 hours in total). 2019 data uses `RELSHIPP`, which `src/data.py` maps back to `RELP` (see NOTES.md).
 
 **Race robustness run:** put `PROTECTED=RAC1P` in front of any command above, for example `PROTECTED=RAC1P python -m src.run_transfer`. Its results go to `results/rac1p/` and never overwrite the main SEX results.
