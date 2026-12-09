@@ -417,3 +417,19 @@ Written after all Phase 6 results were seen; it tests no predictor, so it was no
 | Threshold | 0.91 | 0.87 | 0.54 (0.38–0.67) | 0.44 |
 
 **Reading:** delta EO is clearly repeatable, including across years, which involve entirely different people. It is therefore mostly a real, stable property of the state pair, not noise. The earlier caution that "delta EO is only 1.4–1.9× its measurement noise, so there may be little to predict" does not hold: most of the variation is real. Together with the state-effects R² of 52–85%, this means delta EO is driven by which states are involved, in a way none of the tested measures capture. Threshold is the least repeatable (0.44–0.54), consistent with its thresholds being fitted on over-confident training scores.
+
+## Phase 7: Label-free EO estimators (specified Dec 8, 11:30pm, before running)
+
+**Motivation:** delta EO is repeatable (a real property of the state pair) but no shift *distance* predicts it. A useful predictor cannot use individual target labels, since with labels one would simply measure EO. Two estimators follow from theory; both are fixed here before any is computed.
+
+For model m trained in S, let ŷ be its decisions and p the **source baseline's** predicted probabilities, computed on a test set. Treating p as a stand-in for the unknown labels, the estimated rates for group g are TPR̂_g = Σ p·ŷ / Σ p and FPR̂_g = Σ (1−p)·ŷ / Σ (1−p), and EÔ = max(|TPR̂_M − TPR̂_F|, |FPR̂_M − FPR̂_F|).
+
+- **E1 `eo_est_shift` (label-free):** EÔ on T's test set − EÔ on S's test set. It is exact if P(Y|X) is the same in both states (pure covariate shift) and p is calibrated.
+- **E2 `eo_est_shift_br` (aggregate statistics only):** as E1, but within each group p is first shifted on the logit scale so that its mean equals that group's true base rate in the state concerned (T, or S for the source term). It also corrects for label shift and needs only each sex's income rate, a published aggregate, not individual labels.
+
+**Data sets:**
+- **H1 (fresh, never examined):** ACS 2019, the next 10 states, seed 0 (90 pairs). The run is created for this phase.
+- **H2:** ACS 2019, the 15 main states, seed 0. Its delta EO values were seen in Phase 6, but these measures have never been computed on it.
+- **Also reported:** 2018 main (seed 0) and 2018 next 10.
+
+**Success rule (separately for E1 and E2):** rho with delta_eo ≥ 0.5 and the 95% state-bootstrap CI excludes 0, for at least 3 of 4 models, in **both** H1 and H2. Rho with delta_dp is reported for reference only.
