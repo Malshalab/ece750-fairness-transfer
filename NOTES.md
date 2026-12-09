@@ -358,3 +358,12 @@ These checks were written down and committed **before** any of them was run, so 
 **C4. Temporal transfer (the check dropped from the proposal).** The seed-0 2018 models for the 15 states are evaluated on the **same state's 2019 data** (all 2019 rows are new people). delta_time = gap on 2019 data − gap on the 2018 home test set.
 - **Expectation (from Ding et al. 2021):** temporal changes are smaller than cross-state changes.
 - **Success rule:** median |delta| for temporal transfer is below the median |delta| for cross-state transfer (2018, seed 0), for both DP and EO, for at least 3 of 4 models.
+
+**Deviation found while running (no change to any success rule):** from 2019 the ACS replaced the relationship variable `RELP` (codes 0–17) with `RELSHIPP` (codes 20–38), and folktables' ACSIncome still expects `RELP`. The first 2019 run therefore failed. `src/data.py` now maps `RELSHIPP` back to `RELP` using the 2018 and 2019 PUMS data dictionaries; the only information lost is that 2019 merges "roomer or boarder" with "housemate or roommate" (mapped to `RELP` 12). 2018 data is unaffected, and seed 0 still reproduces the original `deltas.csv` and `shift.csv` exactly.
+
+**Added Dec 8, 8:50pm, after seeing C1b and C3 but before seeing the results below:**
+
+**C5. Out-of-sample test of the label-free measure for EO.** C3 (2018, 15 states) gave `pred_base_rate_shift` rho with delta_eo of 0.39–0.68 (predictive for 2 of 4 models). Because that pattern was seen before C5 was written, C5 is a replication check, not an independent test. It uses the same measure on data it was not developed on: C1a (2019, 15 states), C1b (2018, next 10 states) and the seed-averaged 2018 data (C2).
+- **Success rule (each data set):** rho with delta_eo ≥ 0.5 and the CI excludes 0, for at least 3 of 4 models.
+
+**C6. How much of the base-rate change reaches the DP gap (descriptive, no success rule).** For each model, an OLS slope of delta_dp on `signed_base_rate_shift` over the 210 pairs (2018 seed 0, and seed-averaged), with the same state-bootstrap 95% CI. A slope of 1 means the model's DP gap changes one-for-one with the destination's change in the true M−F income gap; 0 means it is insulated. This turns the "partly mechanical" caveat into a number and compares the four models.
