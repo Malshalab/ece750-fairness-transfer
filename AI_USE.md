@@ -66,3 +66,9 @@ AI assistant: Claude Code (model: Claude Opus 5.5, Anthropic). The student wrote
 - It checked the colours with a colour-blindness palette validator; the first palette failed and was replaced.
 - It looked at the rendered figures and fixed crowded ticks, labels overlapping the data, and a legend overlapping the plot.
 - It updated `NOTES.md` and `README.md`.
+
+## Publishing the code (Dec 8)
+- At the student's request, the assistant created the public GitHub repository `Malshalab/ece750-fairness-transfer` and pushed the code, results and figures to it.
+- Data and trained models are excluded by `.gitignore` because of their size.
+- Before pushing, it scanned the files for personal information and secrets.
+- It added a "What is in this repository" section to the README.
