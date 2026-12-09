@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Large, regenerable files (the scripts download / rebuild them; see README)
+# ACS downloads, ~1.5 GB
+data/
+# trained models, ~290 MB
+models/
+
+# OS
+.DS_Store
