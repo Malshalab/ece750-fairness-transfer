@@ -337,3 +337,24 @@ The student asked for two changes after Phase 2:
 
 **Limitations worth reporting:**
 - **The scatter plot shows the baseline only,** as specified. The fixed models' patterns are visible only in the correlation figure.
+
+## Phase 6: Confirmatory checks (specified Dec 8, before running)
+
+These checks were written down and committed **before** any of them was run, so they are confirmatory rather than further exploration. They run from a separate script, `src/confirm.py`, and write only to `results/confirm/`; the original pipeline and results are unchanged.
+
+**C1. Out-of-sample test of `signed_base_rate_shift`.** The measure was found post hoc on the 2018 data for the 15 largest states. It is re-tested on pairs it has never seen:
+- **C1a:** ACS **2019**, same 15 states, seed 0 (210 new ordered pairs).
+- **C1b:** ACS 2018, the **next 10 most populous states** (TN, IN, MO, MD, WI, CO, MN, SC, AL, LA), seed 0 (90 new ordered pairs, all within the new states).
+- **Success rule (each of C1a, C1b):** Spearman rho with delta_dp ≥ 0.5 and the 95% state-bootstrap CI excludes 0, for **at least 3 of the 4 models**.
+
+**C2. Seed robustness.** Rerun the 2018 15-state pipeline with seeds 0–4 (seed changes the train/test split, the 20,000-row subsample, LightGBM, and the randomized predictions of ExpGrad and Threshold). Seed 0 must reproduce the original `deltas.csv` exactly.
+- Deltas and the seed-dependent shift measures (`base_rate_shift`, `signed_base_rate_shift`, `yx_shift`) are recomputed per seed and averaged over seeds. `cov_shift` is a property of the two states' populations, not of the models, and is the most expensive measure, so the seed-0 values are reused.
+- **Success rule:** in the seed-averaged data, 0 of the 24 primary correlations are predictive, and `signed_base_rate_shift` is predictive for delta_dp for at least 3 of 4 models. Also reported: the same counts for each seed separately, and the mean and SD of delta_eo per model across seeds.
+
+**C3. A label-free measure for EO.** Revised from the first plan: the DP gap needs only predictions and group membership, so delta_dp can already be **measured** on unlabelled target data. A label-free *predictor* of delta_dp would be circular. EO needs labels, so the useful question is whether a label-free measure predicts delta_eo.
+- **`pred_base_rate_shift`** = (signed M−F gap in the source baseline's mean predicted probability on the target test set) − (the same on the source test set). It needs no target labels.
+- **Success rule:** rho with delta_eo ≥ 0.5, CI excludes 0, for at least 3 of 4 models (2018, 15 states, seed 0). Expectation: likely to fail, since even the labelled signed measure reaches only 0.13–0.49 for delta_eo. Its rho with delta_dp is reported for reference only.
+
+**C4. Temporal transfer (the check dropped from the proposal).** The seed-0 2018 models for the 15 states are evaluated on the **same state's 2019 data** (all 2019 rows are new people). delta_time = gap on 2019 data − gap on the 2018 home test set.
+- **Expectation (from Ding et al. 2021):** temporal changes are smaller than cross-state changes.
+- **Success rule:** median |delta| for temporal transfer is below the median |delta| for cross-state transfer (2018, seed 0), for both DP and EO, for at least 3 of 4 models.
