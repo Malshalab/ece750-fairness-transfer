@@ -58,6 +58,10 @@ for a in "2019 next10" "2019 main" "2018 main" "2018 next10"; do set -- $a; pyth
 python -m src.eo_estimate --summary
 python -m src.confirm reliability                                 # repeatability of delta (descriptive)
 ```
+Phase 8 (E2 with last year's published-style base rates, pre-registered in NOTES.md):
+```bash
+python -m src.eo_estimate --lagged    # needs the 2018 and 2019 runs above
+```
 Each run takes about 13 minutes on a 2-core machine (about 1.5 hours in total). 2019 data uses `RELSHIPP`, which `src/data.py` maps back to `RELP` (see NOTES.md).
 
 **Race robustness run:** put `PROTECTED=RAC1P` in front of any command above, for example `PROTECTED=RAC1P python -m src.run_transfer`. Its results go to `results/rac1p/` and never overwrite the main SEX results.
