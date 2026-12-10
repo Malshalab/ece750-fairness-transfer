@@ -459,3 +459,13 @@ Spearman rho with **delta_eo** (★ = predictive):
 - E2 is near the repeatability ceiling: the 2018 vs 2019 rho of delta EO itself is 0.44–0.79.
 
 **Caveat:** E1 and E2 are model-based plug-in estimates, not properties of the two populations alone. They need the deployed model, the source baseline and (for E2) published group base rates.
+
+## Phase 8: E2 with last year's base rates (specified Dec 9, 8:45pm ET, before running)
+
+**Why:** in Phase 7, E2 took each target state's group base rates from the same 2019 test labels that delta EO is scored on. A real auditor would not have those; they would use the most recent published figures. This check replaces them with last year's.
+
+**Measure `eo_est_shift_br_lag` (E2-lag):** identical to E2, except that for each *target* state the group base rates come from that state's full **2018** ACS sample. The source term keeps the source's own 2019 test rates, which the model owner has. Code: `python -m src.eo_estimate --lagged`.
+
+**Data sets:** the same as Phase 7's H1 (2019, next 10 states) and H2 (2019, 15 main states), seed 0.
+
+**Success rule:** the Phase 7 rule. rho with delta_eo ≥ 0.5 and the 95% state-bootstrap CI excludes 0, for at least 3 of 4 models, in **both** H1 and H2. If it fails, the report must say that E2's performance depends on current-year base rates.
