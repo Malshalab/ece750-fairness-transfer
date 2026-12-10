@@ -88,4 +88,4 @@ AI assistant: Claude Code (model: Claude Opus 5.5, Anthropic). The student wrote
 ## Report audit (Dec 9)
 - At the student's request, the assistant audited the final report against the rubric and fixed the issues it found.
 - It wrote `src/abs_delta.py` (post hoc, exploratory): whether the distance measures predict the *size* of the change.
-- It wrote and pre-registered Phase 8 (E2 with last year's base rates, `python -m src.eo_estimate --lagged`). It could not run it, because the Census data host was blocked in its environment.
+- It wrote and pre-registered Phase 8 (E2 with last year's base rates, `python -m src.eo_estimate --lagged`). The Census data host was blocked in its cloud environment, so at the student's request it ran the check through Remote Control on the student's machine, and recorded the results in NOTES.md.

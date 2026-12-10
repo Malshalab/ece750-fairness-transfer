@@ -470,7 +470,15 @@ Spearman rho with **delta_eo** (★ = predictive):
 
 **Success rule:** the Phase 7 rule. rho with delta_eo ≥ 0.5 and the 95% state-bootstrap CI excludes 0, for at least 3 of 4 models, in **both** H1 and H2. If it fails, the report must say that E2's performance depends on current-year base rates.
 
-**Status (Dec 9):** not yet run. Until it is, the report states that E2's base rates come from the target's own sample.
+### Phase 8 results (run Dec 9 on the student's machine; `results/confirm/eo_estimator_lag_correlations.csv`)
+2018 group rates differ from 2019 by 2.46 pp on average (max 3.28) in the main states and 2.74 pp (max 4.47) in the next 10.
+
+| Data | Baseline | Reweigh | ExpGrad | Threshold | Predictive |
+|---|---|---|---|---|---|
+| H1 2019 next 10 (fresh) | +0.71 ★ | +0.85 ★ | +0.70 ★ | +0.503 ★ | 4/4 |
+| H2 2019 main 15 | +0.86 ★ | +0.81 ★ | +0.84 ★ | +0.77 ★ | 4/4 |
+
+**Verdict:** passes. E2 works as well with last year's base rates as with the current sample's, so it needs only figures an auditor could look up.
 
 ## Post hoc, exploratory: size of the change (`python -m src.abs_delta`)
 Does a distance predict |delta|? `base_rate_shift` = |b_T − b_S| predicts |delta_dp| for all four models (rho +0.64 [0.26, 0.83], +0.55 [0.13, 0.77], +0.63 [0.27, 0.82], +0.61 [0.17, 0.81]; Baseline/Reweigh/ExpGrad/Threshold). Covariate and Y|X distances do not (rho ≤ 0.16), and no distance predicts |delta_eo| (rho −0.05 to +0.21). Reading: for DP the distance captures the size of the change; only the direction is lost.
