@@ -1,6 +1,6 @@
 # AI use log
 
-AI assistant: Claude Code (model: Claude Opus 5.5, Anthropic). The student wrote the research question, the design and all specifications. The assistant wrote code to that specification, ran it, and reported results back at each phase's stop point.
+AI assistant: Claude Code (model: Claude Opus 5.5, Anthropic). The student wrote the research question and the original design (from the graded proposal). The assistant wrote code to that design, ran it, and reported results back at each phase's stop point. From Phase 4 on, at the student's request, the assistant also proposed analyses: the post-hoc diagnostics (including the signed base-rate measure), the confirmatory checks (Phase 6) and the label-free EO estimators (Phase 7). Each phase below says who proposed what.
 
 ## Setup + Phase 1
 - The assistant created the venv, `requirements.txt` (versions pinned after install) and `config.py`.
@@ -84,3 +84,8 @@ AI assistant: Claude Code (model: Claude Opus 5.5, Anthropic). The student wrote
 ## Phase 7: Repeatability and EO estimators (Dec 8)
 - At the student's request to investigate the unresolved EO result, the assistant measured how repeatable delta is across seeds and years (`python -m src.confirm reliability`), showing that delta EO is a stable property of the state pair rather than noise.
 - At the student's request to resolve it, the assistant proposed two label-free EO estimators from theory and wrote them and their success rule into NOTES.md before computing them. It created a fresh hold-out set (2019, next 10 states), wrote `src/eo_estimate.py`, ran it, and recorded the results: both estimators met the rule.
+
+## Report audit (Dec 9)
+- At the student's request, the assistant audited the final report against the rubric and fixed the issues it found.
+- It wrote `src/abs_delta.py` (post hoc, exploratory): whether the distance measures predict the *size* of the change.
+- It wrote and pre-registered Phase 8 (E2 with last year's base rates, `python -m src.eo_estimate --lagged`). It could not run it, because the Census data host was blocked in its environment.

@@ -62,6 +62,10 @@ Phase 8 (E2 with last year's published-style base rates, pre-registered in NOTES
 ```bash
 python -m src.eo_estimate --lagged    # needs the 2018 and 2019 runs above
 ```
+Post hoc, exploratory (size of the change):
+```bash
+python -m src.abs_delta               # -> results/abs_delta_correlations.csv
+```
 Each run takes about 13 minutes on a 2-core machine (about 1.5 hours in total). 2019 data uses `RELSHIPP`, which `src/data.py` maps back to `RELP` (see NOTES.md).
 
 **Race robustness run:** put `PROTECTED=RAC1P` in front of any command above, for example `PROTECTED=RAC1P python -m src.run_transfer`. Its results go to `results/rac1p/` and never overwrite the main SEX results.

@@ -469,3 +469,8 @@ Spearman rho with **delta_eo** (★ = predictive):
 **Data sets:** the same as Phase 7's H1 (2019, next 10 states) and H2 (2019, 15 main states), seed 0.
 
 **Success rule:** the Phase 7 rule. rho with delta_eo ≥ 0.5 and the 95% state-bootstrap CI excludes 0, for at least 3 of 4 models, in **both** H1 and H2. If it fails, the report must say that E2's performance depends on current-year base rates.
+
+**Status (Dec 9):** not yet run. Until it is, the report states that E2's base rates come from the target's own sample.
+
+## Post hoc, exploratory: size of the change (`python -m src.abs_delta`)
+Does a distance predict |delta|? `base_rate_shift` = |b_T − b_S| predicts |delta_dp| for all four models (rho +0.64 [0.26, 0.83], +0.55 [0.13, 0.77], +0.63 [0.27, 0.82], +0.61 [0.17, 0.81]; Baseline/Reweigh/ExpGrad/Threshold). Covariate and Y|X distances do not (rho ≤ 0.16), and no distance predicts |delta_eo| (rho −0.05 to +0.21). Reading: for DP the distance captures the size of the change; only the direction is lost.
