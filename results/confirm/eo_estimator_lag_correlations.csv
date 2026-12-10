@@ -1,0 +1,9 @@
+data,measure,gap,model,rho,ci_low,ci_high,ci_excludes_0,predictive
+H1_2019_next10 (fresh),eo_est_shift_br_lag,delta_eo,baseline,0.7078487056015146,0.3489767689460969,0.9230785771664357,True,True
+H1_2019_next10 (fresh),eo_est_shift_br_lag,delta_eo,reweigh,0.8499073959748117,0.6049295765182249,0.9644054798055535,True,True
+H1_2019_next10 (fresh),eo_est_shift_br_lag,delta_eo,expgrad,0.7002757542083383,0.2573592641323246,0.882565381316143,True,True
+H1_2019_next10 (fresh),eo_est_shift_br_lag,delta_eo,threshold,0.5027698892867432,0.13416193376683955,0.811575769050196,True,True
+H2_2019_main,eo_est_shift_br_lag,delta_eo,baseline,0.8580337098670847,0.7553949356496898,0.9174633310031077,True,True
+H2_2019_main,eo_est_shift_br_lag,delta_eo,reweigh,0.8140508531129633,0.6295995807502577,0.9104809764824882,True,True
+H2_2019_main,eo_est_shift_br_lag,delta_eo,expgrad,0.835654193648706,0.702880836783222,0.920325346316004,True,True
+H2_2019_main,eo_est_shift_br_lag,delta_eo,threshold,0.7729770354365016,0.5733124709166065,0.8846778150092937,True,True
