@@ -11,7 +11,6 @@ ECE 750T individual research project. A fair income classifier is trained in one
 | `results/` | All result tables (CSV), so results can be checked without rerunning |
 | `figures/` | The paper figures (PNG and PDF) |
 | `NOTES.md` | Every design decision with its reason, results by phase, and limitations |
-| `AI_USE.md` | Log of AI assistance (Claude Code) by phase |
 
 The ACS data (`data/`) and trained models (`models/`) are not included because of their size. The commands below re-create them.
 
